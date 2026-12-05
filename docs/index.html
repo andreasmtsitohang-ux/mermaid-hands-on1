@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catatan Belajar | Diagram dan Pemrograman</title>
+  <style>
+    :root { --ink:#25324a; --muted:#667085; --paper:#fffdf8; --line:#e7e5df; --blue:#dceeff; --green:#e4f2e8; --yellow:#fff1c9; --pink:#fbe3e6; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f3f5f7; color:var(--ink); font:16px/1.65 "Segoe UI", Arial, sans-serif; }
+    .page { max-width:960px; margin:28px auto; padding:0 18px; }
+    header, section { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:24px; margin-bottom:18px; }
+    header { border-top:5px solid #6d9fd1; }
+    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,2.35rem); }
+    h2 { margin:0 0 8px; font-size:1.4rem; }
+    h3 { margin:0 0 8px; font-size:1.05rem; }
+    p { margin:8px 0 12px; }
+    .muted, small { color:var(--muted); }
+    nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    nav a { color:#245a89; text-decoration:none; background:#edf5fc; border-radius:20px; padding:5px 12px; }
+    .note { background:#f5f7fa; padding:12px 14px; border-left:3px solid #83a9cc; border-radius:5px; }
+    .flow { display:flex; flex-direction:column; align-items:center; gap:7px; margin:18px auto; }
+    .box { border:1px solid #8293a8; border-radius:8px; background:var(--blue); padding:9px 16px; min-width:185px; text-align:center; }
+    .box.start { background:var(--green); border-radius:24px; }
+    .box.decision { background:var(--yellow); transform:rotate(0deg); }
+    .arrow { color:#64748b; line-height:1; font-size:21px; }
+    .branch { display:flex; justify-content:center; align-items:flex-start; gap:28px; width:100%; }
+    .branch .box { min-width:140px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:15px 0; }
+    .card { border:1px solid var(--line); border-radius:10px; padding:14px; background:white; }
+    .mind { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; align-items:center; text-align:center; margin:18px auto; max-width:620px; }
+    .mind div { padding:12px; background:var(--blue); border:1px solid #c7d9e9; border-radius:9px; }
+    .mind .center { background:var(--yellow); font-weight:650; }
+    .concept { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px; margin:18px 0; }
+    .concept span { background:var(--green); border:1px solid #cbdccf; border-radius:9px; padding:9px 12px; text-align:center; }
+    .concept b { color:#78869a; }
+    pre { overflow:auto; background:#202938; color:#eef4fb; padding:15px; border-radius:9px; font-size:.9rem; }
+    code { font-family:Consolas, "Courier New", monospace; }
+    footer { text-align:center; color:var(--muted); padding:12px 0 28px; font-size:.9rem; }
+    @media(max-width:560px) { header,section { padding:18px; } .branch { gap:10px; } .branch .box { min-width:110px; padding:8px; } .mind { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="muted">Catatan tugas · pemrograman dan visualisasi</p>
+      <h1>Diagram dan Pemrograman</h1>
+      <p>Halo! Ini halaman sederhana buat merangkum beberapa latihan yang aku kerjakan. Aku coba pakai diagram supaya urutan dan hubungan idenya lebih gampang dilihat.</p>
+      <nav aria-label="Navigasi halaman">
+        <a href="#jumlah">Flowchart</a><a href="#mindmap">Mind map</a><a href="#konsep">Concept map</a><a href="#kuadrat">Persamaan kuadrat</a>
+      </nav>
+    </header>
+
+    <section id="jumlah">
+      <h2>1. Flowchart menghitung jumlah 1 sampai n</h2>
+      <p>Program meminta nilai <code>n</code>, lalu menambahkan angka dari 1 sampai <code>n</code>. Variabel <code>jumlah</code> menyimpan hasil sementara.</p>
+      <div class="flow" role="img" aria-label="Flowchart: mulai, masukkan n, atur i dan jumlah ke nol, cek i kurang dari atau sama dengan n, tambahkan i ke jumlah, naikkan i, tampilkan hasil, selesai">
+        <div class="box start">Mulai</div><div class="arrow">↓</div>
+        <div class="box">Masukkan nilai n</div><div class="arrow">↓</div>
+        <div class="box">i = 1, jumlah = 0</div><div class="arrow">↓</div>
+        <div class="box decision">Apakah i ≤ n?</div>
+        <div class="branch"><div><div class="box">Ya: jumlah = jumlah + i<br>i = i + 1</div><div class="arrow">↖ ulangi pengecekan</div></div><div><div class="box">Tidak: tampilkan jumlah</div><div class="arrow">↓</div><div class="box start">Selesai</div></div></div>
+      </div>
+      <p class="note">Contoh: kalau <code>n = 4</code>, perhitungannya 1 + 2 + 3 + 4, jadi hasil akhirnya 10.</p>
+    </section>
+
+    <section id="mindmap">
+      <h2>2. Mind map belajar pemrograman</h2>
+      <p>Waktu belajar pemrograman, aku membaginya jadi beberapa bagian supaya nggak terasa numpuk sekaligus.</p>
+      <div class="mind" role="img" aria-label="Mind map belajar pemrograman dengan cabang konsep dasar, latihan, debugging, dan proyek">
+        <div>Konsep dasar<br><small>variabel, tipe data</small></div><div class="center">Belajar<br>pemrograman</div><div>Latihan<br><small>soal kecil, rutin</small></div>
+        <div>Debugging<br><small>baca pesan error</small></div><div>Proyek<br><small>gabungkan materi</small></div><div>Evaluasi<br><small>catat yang belum paham</small></div>
+      </div>
+      <p class="note">Menurutku, latihan kecil yang rutin lebih membantu daripada langsung membuat program besar tanpa memahami dasarnya.</p>
+    </section>
+
+    <section id="konsep">
+      <h2>3. Concept map: air, tumbuhan, manusia, dan makanan</h2>
+      <p>Diagram ini menunjukkan hubungan sederhana antara air, tumbuhan, manusia, dan makanan.</p>
+      <div class="concept" role="img" aria-label="Concept map: air dibutuhkan tumbuhan; tumbuhan menghasilkan bahan makanan dan oksigen; manusia membutuhkan air, oksigen, dan makanan">
+        <span>Air</span><b>→ dibutuhkan oleh →</b><span>Tumbuhan</span><b>→ menghasilkan →</b><span>Bahan makanan</span>
+      </div>
+      <div class="concept"><span>Tumbuhan</span><b>→ menghasilkan →</b><span>Oksigen</span><b>→ dibutuhkan oleh →</b><span>Manusia</span></div>
+      <div class="concept"><span>Manusia</span><b>→ membutuhkan →</b><span>Air, oksigen, dan makanan</span></div>
+      <p class="note">Hubungannya saling berkaitan: tumbuhan perlu air untuk tumbuh, lalu tumbuhan menjadi salah satu sumber makanan dan oksigen bagi manusia.</p>
+    </section>
+
+    <section id="kuadrat">
+      <h2>4. Persamaan kuadrat</h2>
+      <p>Bentuk umumnya adalah <code>ax² + bx + c = 0</code>. Akar persamaan bisa dicari dengan diskriminan <code>D = b² − 4ac</code>.</p>
+      <div class="cards">
+        <div class="card"><h3>Kalau D &gt; 0</h3><p>Ada dua akar real yang berbeda.</p></div>
+        <div class="card"><h3>Kalau D = 0</h3><p>Ada satu akar real kembar.</p></div>
+        <div class="card"><h3>Kalau D &lt; 0</h3><p>Akar real tidak ada.</p></div>
+      </div>
+      <p>Contoh <code>x² − 5x + 6 = 0</code>: nilai diskriminannya 1, jadi ada dua akar, yaitu 2 dan 3.</p>
+      <details><summary>Lihat contoh kode JavaScript</summary>
+        <pre><code>const a = 1;
+const b = -5;
+const c = 6;
+const D = b * b - 4 * a * c;
+
+if (D &gt;= 0) {
+  const x1 = (-b + Math.sqrt(D)) / (2 * a);
+  const x2 = (-b - Math.sqrt(D)) / (2 * a);
+  console.log(x1, x2); // 3 dan 2
+}</code></pre>
+      </details>
+      <p class="note">Dari contoh ini aku paham kalau nilai diskriminan menentukan jenis akar yang akan didapat.</p>
+    </section>
+
+    <footer>Halaman latihan sederhana · dibuat sambil belajar HTML dan CSS</footer>
+  </main>
+</body>
+</html>
